@@ -2,7 +2,7 @@
 
 `s3_proxy` is a [Caddy](https://caddyserver.com) HTTP handler that serves objects straight out of an S3-compatible bucket: Cloudflare R2, AWS S3, MinIO, Garage, Backblaze B2 or anything else that speaks the S3 API with Signature Version 4. Each request becomes **exactly one signed `GET` or `HEAD`** to the bucket, with the client's `Range` passed through, and the body is streamed back as it arrives. Nothing is buffered, retried, listed or cached by this module; put Caddy's own `cache` or any caching module in front if you want caching.
 
-It needs Caddy 2.11.7 or later and Go 1.26 or later to build. MIT licensed.
+It needs Caddy 2.11.9 or later and Go 1.26 or later to build. MIT licensed.
 
 ## Why another S3 module
 
@@ -126,10 +126,10 @@ The test suite runs every case against a fake S3 server that verifies each signa
 ## Building
 
 ```sh
-xcaddy build --with github.com/Meow/caddy-s3-proxy@1.0.0
+xcaddy build --with github.com/Meow/caddy-s3-proxy@v1.1.0
 ```
 
-Tags carry no `v` prefix.
+Releases are tagged with a `v` prefix from `v1.1.0` on. The first release was tagged `1.0.0`, without one, so Go does not see it as a version and resolves it to a pseudo-version of that commit.
 
 ## Migrating from a filesystem module
 
